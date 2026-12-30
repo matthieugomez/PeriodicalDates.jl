@@ -4,6 +4,14 @@ All notable changes to this package are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package follows
 [semantic versioning](https://semver.org/).
 
+## [2.2.0]
+
+### Added
+- Arrow support, through a package extension on ArrowTypes. `MonthlyDate`,
+  `QuarterlyDate`, and `YearlyDate` columns written with Arrow.jl are stored as Arrow
+  dates (the first day of the period) and read back with their type. They were
+  previously stored as nested structs and lost their type on reading.
+
 ## [2.0.1]
 
 ### Fixed
