@@ -1,4 +1,4 @@
-using Test, Dates, CSV, PeriodicalDates
+using Test, Dates, CSV, Arrow, PeriodicalDates
 
 replstr(x, kv::Pair...) = sprint((io,x) -> show(IOContext(io, :limit => true, :displaysize => (24, 80), kv...), MIME("text/plain"), x), x)
 
@@ -326,3 +326,28 @@ CSV.write(io, df)
 @test QuarterlyDate("1990-Q1") == QuarterlyDate(1990, 1)
 @test YearlyDate("1990") == YearlyDate(1990)
 
+##############################################################################
+##
+## Arrow
+##
+##############################################################################
+for (T, x) in (
+        (MonthlyDate, [MonthlyDate(1990, 1), MonthlyDate(1960, 12), MonthlyDate(-5, 3)]),
+        (QuarterlyDate, [QuarterlyDate(1990, 2), QuarterlyDate(1960, 4), QuarterlyDate(-5, 2)]),
+        (YearlyDate, [YearlyDate(1990), YearlyDate(1960), YearlyDate(-5)]))
+    columns = (x = x, xmissing = [x[1], missing, x[3]], xempty = T[], xallmissing = Union{T, Missing}[missing, missing],
+        xdict = Arrow.DictEncode(x), xnested = [x, x[1:2]])
+    for (name, column) in pairs(columns)
+        result = Arrow.Table(Arrow.tobuffer((; x = column))).x
+        @test isequal(result, column)
+        if name == :xnested
+            @test eltype(first(result)) == T
+        else
+            @test nonmissingtype(eltype(result)) == T
+        end
+    end
+
+    # stored as a native date, which is what other languages see
+    @test Arrow.ArrowTypes.ArrowType(T) == Arrow.ArrowTypes.ArrowType(Date)
+    @test Arrow.ArrowTypes.default(T) isa T
+end

@@ -76,6 +76,17 @@ range(QuarterlyDate(1990, 1), QuarterlyDate(1991, 1), step = Quarter(1)) # lengt
 range(YearlyDate(1990), YearlyDate(1995), step = Year(1))               # length 6
 ```
 
+## Arrow
+
+With [Arrow.jl](https://github.com/apache/arrow-julia) loaded, columns of these types can be written and read back with their type preserved, including missing values. They are stored as Arrow dates (the first day of the period), so other languages, such as Python or R, can read them as ordinary dates.
+
+```julia
+using Arrow, PeriodicalDates
+
+Arrow.write("data.arrow", (date = [MonthlyDate(1990, 1), missing],))
+Arrow.Table("data.arrow").date      # 1990-01, missing
+```
+
 ## Notes
 
 - Comparisons across types follow the `Dates` promotion rules, e.g. `MonthlyDate(1990, 1) == Date(1990, 1, 1)` is `true`. As in the standard library (`Date` vs `DateTime`), equal values of *different* types do not share a hash, so mixing types as `Dict`/`Set` keys is not supported.

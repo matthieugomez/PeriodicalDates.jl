@@ -1,23 +1,31 @@
 name = "PeriodicalDates"
 uuid = "276e7ca9-e0d7-440b-97bc-a6ae82f545b1"
 authors = ["matthieugomez"]
-version = "2.1.0"
+version = "2.2.0"
 
 [deps]
 Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 RecipesBase = "3cdcf5f2-1ef4-517c-9805-6587b60abb01"
 
+[weakdeps]
+ArrowTypes = "31f734f8-188a-4ce0-8406-c8a06bd891cd"
+
+[extensions]
+PeriodicalDatesArrowTypesExt = "ArrowTypes"
 
 [compat]
+Arrow = "2.8, 3"
+ArrowTypes = "2"
 Dates = "1"
 Printf = "1"
 RecipesBase = "1"
 julia = "1.10"
 
 [extras]
+Arrow = "69666777-d1a9-59fb-9406-91d4454c9d45"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
 
 [targets]
-test = ["Test", "CSV"]
+test = ["Test", "CSV", "Arrow"]
