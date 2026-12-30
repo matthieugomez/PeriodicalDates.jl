@@ -12,7 +12,7 @@ All notable changes to this package are documented here. The format is based on
   dates (the first day of the period) and read back with their type. They were
   previously stored as nested structs and lost their type on reading.
 
-## [2.0.1]
+## [2.1.0]
 
 ### Fixed
 - Accessors (`year`, `month`, `quarter`, `yearmonth`) and conversions between
