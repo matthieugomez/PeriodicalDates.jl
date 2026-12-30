@@ -4,6 +4,12 @@ All notable changes to this package are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package follows
 [semantic versioning](https://semver.org/).
 
+## [2.2.1]
+
+### Changed
+- The plot recipes are now a package extension on RecipesBase, which Plots.jl loads
+  itself, so RecipesBase is no longer a required dependency. Plots are unchanged.
+
 ## [2.2.0]
 
 ### Added

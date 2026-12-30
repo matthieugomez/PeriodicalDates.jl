@@ -1,7 +1,6 @@
 module PeriodicalDates
     using Printf: @sprintf
     using Dates: Dates, TimeType, UTInstant, Year, Month, Day, Date, DateTime, value, DatePart, @dateformat_str, DateFormat, yearmonth, month, year, quarterofyear, lastdayofmonth, firstdayofmonth, firstdayofquarter, lastdayofquarter, quarter, Quarter
-    using RecipesBase: @recipe 
     ##############################################################################
     ##
     ## MonthlyDate
@@ -147,12 +146,6 @@ module PeriodicalDates
     Base.show(io::IO, ::MIME"text/plain", dt::MonthlyDate) = print(io, dt)
     Base.show(io::IO, dt::MonthlyDate) = print(io, MonthlyDate, "(\"", dt, "\")")
     Base.typeinfo_implicit(::Type{MonthlyDate}) = true
-
-    # plot
-    # I would like to choose ticks myself. Or at least convert depending on whether all ticks are Integer or not, which is not possible
-    @recipe function f(::Type{MonthlyDate}, dt::MonthlyDate)
-        (value, dt -> string(MonthlyDate(UTM(round(dt)))))
-    end
 
     export MonthlyDate
 
@@ -319,11 +312,6 @@ module PeriodicalDates
     Base.show(io::IO, dt::QuarterlyDate) = print(io, QuarterlyDate, "(\"", dt, "\")")
     Base.typeinfo_implicit(::Type{QuarterlyDate}) = true
 
-    # plot
-    @recipe function f(::Type{QuarterlyDate}, x::QuarterlyDate)
-        (value, dt -> string(QuarterlyDate(UTQ(round(dt)))))
-    end
-
     # Register the 'q' (quarter) format directive with Dates. This mutates global
     # Dates state, so it must run in __init__ (at load time): such mutations would
     # not persist if done during precompilation.
@@ -455,11 +443,6 @@ module PeriodicalDates
     Base.show(io::IO, ::MIME"text/plain", dt::YearlyDate) = print(io, dt)
     Base.show(io::IO, dt::YearlyDate) = print(io, YearlyDate, "(\"", dt, "\")")
     Base.typeinfo_implicit(::Type{YearlyDate}) = true
-
-    # plot
-    @recipe function f(::Type{YearlyDate}, x::YearlyDate)
-        (value, dt -> string(YearlyDate(UTY(round(dt)))))
-    end
 
 
     export YearlyDate

@@ -1,4 +1,4 @@
-using Test, Dates, CSV, Arrow, PeriodicalDates
+using Test, Dates, CSV, Arrow, RecipesBase, PeriodicalDates
 
 replstr(x, kv::Pair...) = sprint((io,x) -> show(IOContext(io, :limit => true, :displaysize => (24, 80), kv...), MIME("text/plain"), x), x)
 
@@ -350,4 +350,17 @@ for (T, x) in (
     # stored as a native date, which is what other languages see
     @test Arrow.ArrowTypes.ArrowType(T) == Arrow.ArrowTypes.ArrowType(Date)
     @test Arrow.ArrowTypes.default(T) isa T
+end
+
+##############################################################################
+##
+## plot recipes
+##
+##############################################################################
+for (x, label) in ((MonthlyDate(1990, 3), "1990-03"), (QuarterlyDate(1990, 2), "1990-Q2"), (YearlyDate(1990), "1990"))
+    recipe = only(RecipesBase.apply_recipe(Dict{Symbol, Any}(), typeof(x), x))
+    tonumber, tolabel = recipe.args
+    @test tonumber(x) == Dates.value(x)
+    # Plots passes ticks as floats, not necessarily integers
+    @test tolabel(Dates.value(x) + 0.2) == label
 end
